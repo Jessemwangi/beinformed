@@ -56,13 +56,13 @@ app.post("/api/upload/posts/images", upload.single("file"),uploadFile);
 
 app.delete("/api/delete/img/:name", async (req, res) =>{
   const filename = req.params.name
-  console.log(filename)
+
   try {
      await deleteFile(filename)
      res.status(200).json(`${filename}  Deleted`);
   } catch (error) {
     res.status(500).json('Error Deleting File')
-    console.log(error)
+   
   }
  
 });

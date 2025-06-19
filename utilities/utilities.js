@@ -29,7 +29,7 @@ const s3 = new S3Client({
 const uploadFile = async (req,res) =>{
     const file = req.file;
     const buffer = await sharp(file.buffer).resize({height:720, width:1080, fit:"contain"}).toBuffer()
-    console.log(file);
+   
     try {
       const params = {
         Bucket: Storage, 
@@ -63,7 +63,7 @@ const getImageUrl =async (name)=>{
    
     const command2 = new GetObjectCommand({Bucket: Storage,Key:name});
 const imageUrl = await getSignedUrl(s3, command2, { expiresIn: 3600 });
- console.log(imageUrl)
+
     return imageUrl;
 }
 

@@ -6,7 +6,7 @@ const doQuery = async (sql, parameters) => {
   return new Promise(async (resolve, reject) => {
     try {
       db.query(sql, parameters, (err, data) => {
-        console.log(data);
+       
         if (!err){
             if (!data.length) {
               reject("QueryError");

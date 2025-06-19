@@ -34,7 +34,7 @@ const postCats = (req,res) =>{
 process.env.API_KEY 
 
 const putCat = (req,res) =>{
-  console.log(req.body)
+ 
   const token = req.cookies.access_token;
   if (!token) return res.status(401).json("Not Authenticated!");
   jwt.verify(token, process.env.API_KEY, (err, userInfo) => {
@@ -46,7 +46,7 @@ const putCat = (req,res) =>{
         console.error(err);
         return res.status(500).json('Database error');
       }
-      console.log(result)
+    
       if(result)
       return res.status(200).json("Category updated successfully");
     });

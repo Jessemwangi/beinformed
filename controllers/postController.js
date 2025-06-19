@@ -26,7 +26,7 @@ const getPosts =  (req, res) => {
               const imageurl = await getImageUrl(post.image)
               Returndata.push({...post, imageurl:imageurl})
             }
-// console.log(Returndata);
+
         res.status(200).json(Returndata);
     });
   } catch (error) {
@@ -36,7 +36,7 @@ const getPosts =  (req, res) => {
 
 const addPost =  (req, res) => {
 
-  console.log(req.body)
+ 
   try {
     const token = req.cookies.access_token;
   
@@ -63,7 +63,7 @@ console.log(err)
           console.log(err)
           return res.status(500).json("cannot insert the data query 1");
         }  
-        console.log(data.rows)
+       
           const insertedId =  data.rows[0].id;
           if (insertedId ) {
             const postStatusParams = [

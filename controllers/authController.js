@@ -17,7 +17,7 @@ const regUser = (req, res) => {
 try {
    psPool.query(q, params, (err, data) => {
     if (err) return res.status(500).json(err);
-    console.log(data)
+   
     if (data.rows.length) 
     {
       return res.status(409).json("Account already in use!!");
@@ -28,7 +28,7 @@ try {
     const in_q = "INSERT INTO users (email, username, password) VALUES ($1, $2, $3)";
     // 'insert into users (`email`,`username`,`password`,`id`) values (`kips@gmail.com`,`kips@gmail.com`,`$2a$10$sC4XvXGl/D1gvPzTEJQTzuJXsQTi/G4DqPOJQ2tKCon9HBXtZFGL6`,1)'
     const instParams = [...params, hash];
-    console.log(instParams)
+    
     psPool.query(in_q, instParams, (err, data) => {
       if (err){
         console.log(err) 
@@ -59,7 +59,7 @@ const login = (req, res) => {
         const isValidPassword = bcrypt.compareSync(req.body.password, data.rows[0].password);
         if (!isValidPassword){ return res.status(403).json('Wrong username or password');}
     const token = jwt.sign({id:data.rows[0].id},process.env.API_KEY);
-    console.log(token)
+   
     const {password,...other} = data.rows[0];
     
     res.cookie("access_token",token,{
